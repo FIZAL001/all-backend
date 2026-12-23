@@ -1,30 +1,12 @@
 'use strict';
 
-const { loadConfig } = require('../src/config');
-const { createDb } = require('../src/db');
-const { createHandler } = require('../src/app');
-
-let handler;
-
 module.exports = (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const originalPath = url.searchParams.get('__originalPath');
 
-  if (originalPath) {
-    url.searchParams.delete('__originalPath');
-
-    req.url =
-      originalPath +
-      (url.search ? url.search : '');
-  }
-
-  if (!handler) {
-    const config = loadConfig();
-    handler = createHandler({
-      db: createDb(config),
-      config
-    });
-  }
-
-  return handler(req, res);
+  res.status(200).json({
+    receivedUrl: req.url,
+    pathname: url.pathname,
+    originalPath: url.searchParams.get('__originalPath'),
+    query: Object.fromEntries(url.searchParams.entries())
+  });
 };
