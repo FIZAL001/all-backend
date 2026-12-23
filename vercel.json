@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/api/index?__originalPath=/$1"
+      "source": "/:path*",
+      "destination": "/api/index?__originalPath=/:path*"
     }
   ]
 }
